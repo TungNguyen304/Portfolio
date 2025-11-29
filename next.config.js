@@ -3,9 +3,13 @@ const nextConfig = {
   reactStrictMode: true,
   allowedDevOrigins: [
     'localhost',
+    '127.0.0.1',
     '*.replit.dev',
     '*.worf.replit.dev',
     '*.repl.co',
+    '*.spock.replit.dev',
+    '*.picard.replit.dev',
+    '*.kirk.replit.dev',
   ],
   async headers() {
     return [
