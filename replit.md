@@ -55,6 +55,8 @@ npm start  # Production server
 ```
 
 ## Recent Changes
+- November 29, 2025: Fixed Framer Motion SSR rendering issues in Hero component using mounted state check
+- November 29, 2025: Updated next.config.js with additional allowed dev origins for proper iframe display
 - November 2025: Initial website creation with all sections
 
 ## Design Decisions
