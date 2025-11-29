@@ -44,6 +44,13 @@ body {
   .glow-accent {
     box-shadow: 0 0 60px rgba(168, 85, 247, 0.2);
   }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
 }
 
 ::-webkit-scrollbar {

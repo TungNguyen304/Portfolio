@@ -1,138 +1,118 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { FaFacebook, FaEnvelope, FaPhone, FaMapMarkerAlt } from "react-icons/fa";
-import { HiDownload, HiArrowDown } from "react-icons/hi";
-
-const containerVariants = {
-  hidden: { opacity: 1 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.2,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-};
+import { FaEnvelope, FaDownload } from "react-icons/fa";
+import { useState, useEffect } from "react";
 
 export default function Hero() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   return (
-    <section className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
-      <div className="absolute inset-0 bg-gradient-to-br from-primary-900/20 via-dark-950 to-accent-purple/10" />
-      
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-500/10 rounded-full blur-3xl animate-pulse-slow" />
-      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent-purple/10 rounded-full blur-3xl animate-pulse-slow" style={{ animationDelay: "2s" }} />
+    <section id="hero" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-1/4 left-1/4 w-64 h-64 sm:w-96 sm:h-96 bg-primary-500/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 sm:w-96 sm:h-96 bg-accent-purple/10 rounded-full blur-3xl" />
+      </div>
 
-      <motion.div 
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10"
-        variants={containerVariants}
-        initial="visible"
-        animate="visible"
-      >
-        <div className="text-center">
-          <motion.div
-            variants={itemVariants}
-            className="mb-8 inline-block"
-          >
-            <div className="w-40 h-40 mx-auto rounded-full bg-gradient-to-br from-primary-400 via-accent-purple to-accent-pink p-1 glow-accent">
-              <div className="w-full h-full rounded-full bg-dark-900 flex items-center justify-center">
-                <span className="text-5xl font-bold text-gradient">NVT</span>
-              </div>
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+        <motion.div
+          initial={mounted ? { opacity: 0, scale: 0.9 } : { opacity: 1, scale: 1 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5 }}
+          className="mb-6"
+        >
+          <div className="w-28 h-28 sm:w-36 sm:h-36 mx-auto rounded-full bg-gradient-to-br from-primary-500 via-accent-purple to-accent-pink p-1">
+            <div className="w-full h-full rounded-full bg-dark-900 flex items-center justify-center">
+              <span className="text-3xl sm:text-4xl font-bold text-gradient">NVT</span>
             </div>
-          </motion.div>
+          </div>
+        </motion.div>
 
-          <motion.p
-            variants={itemVariants}
-            className="text-primary-400 text-lg mb-4 font-medium tracking-wide"
+        <motion.p
+          initial={mounted ? { opacity: 0, y: 15 } : { opacity: 1, y: 0 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="text-primary-400 text-base sm:text-lg font-medium mb-3"
+        >
+          Hello, I&apos;m
+        </motion.p>
+
+        <motion.h1
+          initial={mounted ? { opacity: 0, y: 15 } : { opacity: 1, y: 0 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="text-4xl sm:text-5xl md:text-6xl font-bold mb-4"
+        >
+          <span className="text-gradient">Nguyễn Văn Tùng</span>
+        </motion.h1>
+
+        <motion.h2
+          initial={mounted ? { opacity: 0, y: 15 } : { opacity: 1, y: 0 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+          className="text-xl sm:text-2xl md:text-3xl font-semibold text-dark-200 mb-5"
+        >
+          FullStack Developer
+        </motion.h2>
+
+        <motion.p
+          initial={mounted ? { opacity: 0, y: 15 } : { opacity: 1, y: 0 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.4 }}
+          className="text-dark-400 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed"
+        >
+          Passionate Full-Stack Developer with expertise in React, Vue, Angular, and Node.js. 
+          Currently working at Haywork Global, building scalable applications and delivering exceptional user experiences.
+          Aspiring to become a Technical Lead or Project Manager.
+        </motion.p>
+
+        <motion.div
+          initial={mounted ? { opacity: 0, y: 15 } : { opacity: 1, y: 0 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.5 }}
+          className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+        >
+          <motion.a
+            href="#contact"
+            className="px-7 py-3.5 bg-gradient-to-r from-primary-500 to-accent-purple text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-primary-500/25 transition-all duration-300 flex items-center gap-2.5"
+            whileHover={{ scale: 1.03, y: -2 }}
+            whileTap={{ scale: 0.98 }}
           >
-            Hello, I&apos;m
-          </motion.p>
+            <FaEnvelope size={16} />
+            Contact Me
+          </motion.a>
 
-          <motion.h1
-            variants={itemVariants}
-            className="text-5xl sm:text-7xl font-bold mb-6"
+          <motion.a
+            href="/Nguyen-Van-Tung-CV.pdf"
+            download
+            className="px-7 py-3.5 glass-card text-dark-200 rounded-xl font-semibold hover:bg-dark-700/50 transition-all duration-300 flex items-center gap-2.5"
+            whileHover={{ scale: 1.03, y: -2 }}
+            whileTap={{ scale: 0.98 }}
           >
-            <span className="text-gradient">Nguyễn Văn Tùng</span>
-          </motion.h1>
+            <FaDownload size={16} />
+            Download CV
+          </motion.a>
+        </motion.div>
 
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.8 }}
+          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 hidden sm:block"
+        >
           <motion.div
-            variants={itemVariants}
-            className="mb-8"
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity }}
+            className="w-6 h-10 border-2 border-dark-600 rounded-full flex items-start justify-center p-1"
           >
-            <h2 className="text-2xl sm:text-3xl font-semibold text-dark-200">
-              FullStack Developer
-            </h2>
+            <motion.div className="w-1.5 h-2.5 bg-primary-400 rounded-full" />
           </motion.div>
-
-          <motion.p
-            variants={itemVariants}
-            className="text-dark-400 text-lg max-w-2xl mx-auto mb-10 leading-relaxed"
-          >
-            Passionate Full-Stack Developer with expertise in React, Vue, Angular, and Node.js. 
-            Currently working at Haywork Global, building scalable applications and delivering 
-            exceptional user experiences. Aspiring to become a Technical Lead or Project Manager.
-          </motion.p>
-
-          <motion.div
-            variants={itemVariants}
-            className="flex flex-wrap justify-center gap-4 mb-12"
-          >
-            <a
-              href="#contact"
-              className="px-8 py-4 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-primary-500/25 transition-all duration-300 flex items-center gap-2"
-            >
-              <FaEnvelope />
-              Contact Me
-            </a>
-            <a
-              href="/Nguyen-Van-Tung-CV.pdf"
-              download
-              className="px-8 py-4 glass-card text-white rounded-xl font-semibold hover:bg-dark-700/50 transition-all duration-300 flex items-center gap-2"
-            >
-              <HiDownload />
-              Download CV
-            </a>
-          </motion.div>
-
-          <motion.div
-            variants={itemVariants}
-            className="flex justify-center gap-6"
-          >
-            {[
-              { icon: FaEnvelope, href: "mailto:nguyenvantung2001dn@gmail.com", label: "Email" },
-              { icon: FaPhone, href: "tel:0789230251", label: "Phone" },
-              { icon: FaFacebook, href: "https://web.facebook.com/tung.nguyen.451370/", label: "Facebook" },
-              { icon: FaMapMarkerAlt, href: "#contact", label: "Location" },
-            ].map((social) => (
-              <motion.a
-                key={social.label}
-                href={social.href}
-                target={social.href.startsWith("http") ? "_blank" : undefined}
-                rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="w-12 h-12 glass-card flex items-center justify-center text-dark-400 hover:text-primary-400 hover:border-primary-500/50 transition-all duration-300"
-                whileHover={{ scale: 1.1, y: -3 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <social.icon size={20} />
-              </motion.a>
-            ))}
-          </motion.div>
-        </div>
-      </motion.div>
-
-      <motion.a
-        href="#about"
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 text-dark-400 hover:text-primary-400 transition-colors"
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
-      >
-        <HiArrowDown size={32} />
-      </motion.a>
+        </motion.div>
+      </div>
     </section>
   );
 }
