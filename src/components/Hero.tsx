@@ -1,8 +1,24 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { FaGithub, FaFacebook, FaEnvelope, FaPhone, FaMapMarkerAlt } from "react-icons/fa";
+import { FaFacebook, FaEnvelope, FaPhone, FaMapMarkerAlt } from "react-icons/fa";
 import { HiDownload, HiArrowDown } from "react-icons/hi";
+
+const containerVariants = {
+  hidden: { opacity: 1 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.2,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+};
 
 export default function Hero() {
   return (
@@ -12,12 +28,15 @@ export default function Hero() {
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-500/10 rounded-full blur-3xl animate-pulse-slow" />
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent-purple/10 rounded-full blur-3xl animate-pulse-slow" style={{ animationDelay: "2s" }} />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <motion.div 
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10"
+        variants={containerVariants}
+        initial="visible"
+        animate="visible"
+      >
         <div className="text-center">
           <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: 0.5 }}
+            variants={itemVariants}
             className="mb-8 inline-block"
           >
             <div className="w-40 h-40 mx-auto rounded-full bg-gradient-to-br from-primary-400 via-accent-purple to-accent-pink p-1 glow-accent">
@@ -28,27 +47,21 @@ export default function Hero() {
           </motion.div>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
+            variants={itemVariants}
             className="text-primary-400 text-lg mb-4 font-medium tracking-wide"
           >
             Hello, I&apos;m
           </motion.p>
 
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
+            variants={itemVariants}
             className="text-5xl sm:text-7xl font-bold mb-6"
           >
             <span className="text-gradient">Nguyễn Văn Tùng</span>
           </motion.h1>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
+            variants={itemVariants}
             className="mb-8"
           >
             <h2 className="text-2xl sm:text-3xl font-semibold text-dark-200">
@@ -57,9 +70,7 @@ export default function Hero() {
           </motion.div>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
+            variants={itemVariants}
             className="text-dark-400 text-lg max-w-2xl mx-auto mb-10 leading-relaxed"
           >
             Passionate Full-Stack Developer with expertise in React, Vue, Angular, and Node.js. 
@@ -68,9 +79,7 @@ export default function Hero() {
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 }}
+            variants={itemVariants}
             className="flex flex-wrap justify-center gap-4 mb-12"
           >
             <a
@@ -91,9 +100,7 @@ export default function Hero() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7 }}
+            variants={itemVariants}
             className="flex justify-center gap-6"
           >
             {[
@@ -101,7 +108,7 @@ export default function Hero() {
               { icon: FaPhone, href: "tel:0789230251", label: "Phone" },
               { icon: FaFacebook, href: "https://web.facebook.com/tung.nguyen.451370/", label: "Facebook" },
               { icon: FaMapMarkerAlt, href: "#contact", label: "Location" },
-            ].map((social, index) => (
+            ].map((social) => (
               <motion.a
                 key={social.label}
                 href={social.href}
@@ -110,16 +117,13 @@ export default function Hero() {
                 className="w-12 h-12 glass-card flex items-center justify-center text-dark-400 hover:text-primary-400 hover:border-primary-500/50 transition-all duration-300"
                 whileHover={{ scale: 1.1, y: -3 }}
                 whileTap={{ scale: 0.95 }}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.8 + index * 0.1 }}
               >
                 <social.icon size={20} />
               </motion.a>
             ))}
           </motion.div>
         </div>
-      </div>
+      </motion.div>
 
       <motion.a
         href="#about"

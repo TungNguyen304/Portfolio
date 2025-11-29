@@ -27,9 +27,8 @@ export default function Navbar() {
 
   return (
     <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
+      initial={{ y: 0, opacity: 1 }}
+      animate={{ y: 0, opacity: 1 }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled ? "glass py-4" : "py-6"
       }`}
@@ -49,9 +48,7 @@ export default function Navbar() {
               <motion.a
                 key={item.name}
                 href={item.href}
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
+                initial={{ opacity: 1, y: 0 }}
                 className="text-dark-300 hover:text-primary-400 transition-colors duration-300 text-sm font-medium"
                 whileHover={{ y: -2 }}
               >
@@ -61,9 +58,6 @@ export default function Navbar() {
             <motion.a
               href="/Nguyen-Van-Tung-CV.pdf"
               download
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
               className="px-4 py-2 bg-gradient-to-r from-primary-500 to-accent-purple text-white rounded-lg text-sm font-medium hover:shadow-lg hover:shadow-primary-500/25 transition-all duration-300"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}

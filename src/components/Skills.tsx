@@ -8,12 +8,9 @@ import {
   FaVuejs,
   FaAngular,
   FaNodeJs,
-  FaDatabase,
-  FaDocker,
   FaGitAlt,
   FaWordpress,
   FaLinux,
-  FaAws,
   FaStripe,
   FaJenkins,
 } from "react-icons/fa";
@@ -105,7 +102,7 @@ export default function Skills() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
@@ -123,7 +120,7 @@ export default function Skills() {
             <motion.div
               key={category.title}
               initial={{ opacity: 0, y: 50 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
               transition={{ duration: 0.5, delay: categoryIndex * 0.1 }}
               className="glass-card p-6"
             >
@@ -136,7 +133,7 @@ export default function Skills() {
                   <motion.div
                     key={skill.name}
                     initial={{ opacity: 0, x: -20 }}
-                    animate={isInView ? { opacity: 1, x: 0 } : {}}
+                    animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
                     transition={{ duration: 0.3, delay: categoryIndex * 0.1 + skillIndex * 0.05 }}
                   >
                     <div className="flex items-center justify-between mb-2">
@@ -150,7 +147,7 @@ export default function Skills() {
                       <motion.div
                         className={`h-full bg-gradient-to-r ${category.color} rounded-full`}
                         initial={{ width: 0 }}
-                        animate={isInView ? { width: `${skill.level}%` } : {}}
+                        animate={isInView ? { width: `${skill.level}%` } : { width: 0 }}
                         transition={{ duration: 1, delay: categoryIndex * 0.1 + skillIndex * 0.05 + 0.3 }}
                       />
                     </div>
@@ -163,7 +160,7 @@ export default function Skills() {
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.6, delay: 0.8 }}
           className="mt-16 glass-card p-8"
         >
@@ -186,7 +183,7 @@ export default function Skills() {
               <motion.span
                 key={skill}
                 initial={{ opacity: 0, scale: 0.8 }}
-                animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
                 transition={{ delay: 0.9 + index * 0.05 }}
                 className="px-4 py-2 glass text-dark-300 text-sm rounded-full hover:text-primary-400 hover:border-primary-500/50 transition-all duration-300 cursor-default"
                 whileHover={{ scale: 1.05, y: -2 }}
