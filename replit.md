@@ -54,6 +54,7 @@ npm start  # Production server
 ```
 
 ## Recent Changes
+- November 30, 2025: Added animated outer space background (nebula effects, twinkling stars, drifting star fields)
 - November 30, 2025: Added automatic continuous color animations throughout the page (floating orbs, gradient shifts, pulsing glows)
 - November 30, 2025: Redesigned projects section with 3-column grid layout (no collapse/expand), clickable project names open live links
 - November 30, 2025: Displayed all 12 projects in portfolio (was only showing 4 featured)

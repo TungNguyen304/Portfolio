@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import AnimatedSpace from "@/components/AnimatedSpace";
 
 export const metadata: Metadata = {
   title: "Nguyen Van Tung | FullStack Developer",
@@ -15,6 +16,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body className="antialiased bg-dark-950 text-white">
+        <AnimatedSpace />
         <div className="content-wrapper">
           {children}
         </div>

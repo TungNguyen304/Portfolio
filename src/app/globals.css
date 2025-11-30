@@ -14,7 +14,116 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Animated Background Gradients */
+/* Outer Space Animations */
+@keyframes spaceShift {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+@keyframes nebulaDrift1 {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(50px, -50px) rotate(180deg);
+    opacity: 0.3;
+  }
+}
+
+@keyframes nebulaDrift2 {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(-80px, 60px) rotate(180deg);
+    opacity: 0.25;
+  }
+}
+
+@keyframes nebulaDrift3 {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate(100px, 30px) rotate(-180deg);
+    opacity: 0.2;
+  }
+}
+
+@keyframes starField1 {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-100px);
+  }
+}
+
+@keyframes starField2 {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(100px);
+  }
+}
+
+@keyframes starField3 {
+  0% {
+    transform: translateX(0px);
+  }
+  100% {
+    transform: translateX(100px);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes spaceColorCycle {
+  0% {
+    background-color: #0a0e27;
+  }
+  25% {
+    background-color: #0f0a2e;
+  }
+  50% {
+    background-color: #1a0a2e;
+  }
+  75% {
+    background-color: #0f0a2e;
+  }
+  100% {
+    background-color: #0a0e27;
+  }
+}
+
+/* Animated Gradient Background */
 @keyframes gradientShift {
   0% {
     background-position: 0% 50%;
@@ -158,6 +267,63 @@ html::before {
 
 html {
   animation: colorCycle 20s ease-in-out infinite;
+}
+
+/* Space Background */
+.bg-animated-space {
+  background: linear-gradient(45deg, #0a0e27 0%, #0f0a2e 25%, #1a0a2e 50%, #0f0a2e 75%, #0a0e27 100%);
+  background-size: 400% 400%;
+  animation: spaceColorCycle 30s ease-in-out infinite, spaceShift 40s ease infinite;
+}
+
+.nebula {
+  filter: blur(120px);
+  mix-blend-mode: screen;
+  opacity: 0.3;
+}
+
+.nebula-1 {
+  background: radial-gradient(ellipse at 20% 50%, rgba(99, 102, 241, 0.4) 0%, transparent 50%);
+  animation: nebulaDrift1 40s ease-in-out infinite;
+}
+
+.nebula-2 {
+  background: radial-gradient(ellipse at 80% 30%, rgba(139, 92, 246, 0.3) 0%, transparent 50%);
+  animation: nebulaDrift2 50s ease-in-out infinite;
+}
+
+.nebula-3 {
+  background: radial-gradient(ellipse at 40% 80%, rgba(168, 85, 247, 0.2) 0%, transparent 50%);
+  animation: nebulaDrift3 60s ease-in-out infinite;
+}
+
+.stars {
+  background-image: 
+    radial-gradient(2px 2px at 20% 30%, white, rgba(255, 255, 255, 0.2) 2px, transparent 40px),
+    radial-gradient(2px 2px at 60% 70%, white, rgba(255, 255, 255, 0.2) 2px, transparent 40px),
+    radial-gradient(1px 1px at 50% 50%, white, rgba(255, 255, 255, 0.2) 1px, transparent 30px),
+    radial-gradient(1px 1px at 80% 10%, white, rgba(255, 255, 255, 0.2) 1px, transparent 30px),
+    radial-gradient(2px 2px at 90% 60%, white, rgba(255, 255, 255, 0.2) 2px, transparent 40px),
+    radial-gradient(1px 1px at 30% 80%, white, rgba(255, 255, 255, 0.2) 1px, transparent 30px),
+    radial-gradient(1px 1px at 10% 10%, white, rgba(255, 255, 255, 0.2) 1px, transparent 30px),
+    radial-gradient(2px 2px at 40% 40%, white, rgba(255, 255, 255, 0.2) 2px, transparent 40px);
+  background-size: 200% 200%;
+  background-repeat: repeat;
+}
+
+.stars-1 {
+  animation: starField1 100s linear infinite;
+  opacity: 0.5;
+}
+
+.stars-2 {
+  animation: starField2 120s linear infinite;
+  opacity: 0.3;
+}
+
+.stars-3 {
+  animation: starField3 150s linear infinite;
+  opacity: 0.25;
 }
 
 @layer utilities {
