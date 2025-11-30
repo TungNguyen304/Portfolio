@@ -2,9 +2,8 @@
 
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { FaExternalLinkAlt, FaUsers, FaCode } from "react-icons/fa";
-import { HiChevronDown, HiChevronUp } from "react-icons/hi";
 
 const projects = [
   {
@@ -123,12 +122,9 @@ const projects = [
   },
 ];
 
-const featuredProjects = projects.filter((p) => p.featured);
-
 export default function Projects() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(0);
 
   return (
     <section id="projects" className="py-20 relative" ref={ref}>
@@ -150,90 +146,79 @@ export default function Projects() {
           </p>
         </motion.div>
 
-        <div className="space-y-4">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project, index) => (
             <motion.div
               key={project.name}
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              transition={{ duration: 0.5, delay: index * 0.08 }}
+              className="h-full"
             >
-              <motion.button
-                onClick={() => setExpandedIndex(expandedIndex === index ? null : index)}
-                className="w-full glass-card p-6 rounded-xl text-left group hover:border-primary-500/50 transition-all duration-300"
-                whileHover={{ scale: 1.01 }}
+              <motion.div
+                className="glass-card p-6 rounded-xl h-full flex flex-col group hover:border-primary-500/50 transition-all duration-300"
+                whileHover={{ y: -5, scale: 1.02 }}
               >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-3 flex-wrap mb-2">
-                      <h3 className="text-lg sm:text-xl font-bold text-dark-100 group-hover:text-primary-400 transition-colors">
+                <div className="mb-4">
+                  <div className="flex items-start justify-between gap-3 mb-3">
+                    {project.link ? (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-lg font-bold text-dark-100 group-hover:text-primary-400 transition-colors cursor-pointer flex-1 line-clamp-2"
+                      >
+                        {project.name} <FaExternalLinkAlt className="inline text-sm ml-1" />
+                      </a>
+                    ) : (
+                      <h3 className="text-lg font-bold text-dark-100 flex-1 line-clamp-2">
                         {project.name}
                       </h3>
-                      {project.featured && (
-                        <span className="px-3 py-1 bg-primary-500/20 text-primary-400 text-xs font-medium rounded-full">
-                          Featured
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-dark-500 text-xs sm:text-sm mb-3">{project.period}</p>
-                    <p className="text-dark-300 text-sm line-clamp-2">{project.description}</p>
+                    )}
                   </div>
-                  <div className="text-primary-400 flex-shrink-0">
-                    {expandedIndex === index ? <HiChevronUp size={24} /> : <HiChevronDown size={24} />}
-                  </div>
+                  <p className="text-dark-500 text-xs font-medium mb-2">{project.period}</p>
+                  <p className="text-dark-300 text-sm leading-relaxed">{project.description}</p>
                 </div>
-              </motion.button>
 
-              {expandedIndex === index && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={{ opacity: 0, height: 0 }}
-                  className="glass-card p-6 rounded-b-xl border-t-0 space-y-4"
-                >
+                <div className="flex-1" />
+
+                <div className="pt-4 border-t border-dark-700/30 space-y-3">
                   <div>
-                    <h4 className="text-sm font-semibold text-dark-200 mb-2">Role & Responsibility</h4>
-                    <p className="text-sm text-dark-400">{project.role}</p>
+                    <p className="text-xs font-semibold text-dark-400 mb-1">Role</p>
+                    <p className="text-sm text-dark-300">{project.role}</p>
                   </div>
 
                   <div>
-                    <h4 className="text-sm font-semibold text-dark-200 mb-2">Technologies</h4>
-                    <div className="flex flex-wrap gap-2">
-                      {project.technologies.map((tech) => (
+                    <p className="text-xs font-semibold text-dark-400 mb-2">Technologies</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.technologies.slice(0, 4).map((tech) => (
                         <span
                           key={tech}
-                          className="px-3 py-1 bg-dark-800/50 text-dark-300 text-xs rounded-full border border-dark-700/50"
+                          className="px-2 py-1 bg-dark-800/50 text-dark-300 text-xs rounded border border-dark-700/50"
                         >
                           {tech}
                         </span>
                       ))}
+                      {project.technologies.length > 4 && (
+                        <span className="px-2 py-1 text-xs text-dark-400 font-medium">
+                          +{project.technologies.length - 4} more
+                        </span>
+                      )}
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-4 text-sm text-dark-400">
+                  <div className="flex items-center gap-4 text-xs text-dark-400 pt-2">
                     <div className="flex items-center gap-1">
-                      <FaUsers size={14} />
-                      <span>{project.teamSize} members</span>
+                      <FaUsers size={12} />
+                      <span>{project.teamSize} team</span>
                     </div>
                     <div className="flex items-center gap-1">
-                      <FaCode size={14} />
-                      <span>{project.technologies.length} technologies</span>
+                      <FaCode size={12} />
+                      <span>{project.technologies.length} tech</span>
                     </div>
                   </div>
-
-                  {project.link && (
-                    <motion.a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-primary-400 hover:text-primary-300 transition-colors text-sm font-medium"
-                      whileHover={{ x: 3 }}
-                    >
-                      View Live <FaExternalLinkAlt size={12} />
-                    </motion.a>
-                  )}
-                </motion.div>
-              )}
+                </div>
+              </motion.div>
             </motion.div>
           ))}
         </div>
