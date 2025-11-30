@@ -12,6 +12,7 @@
 
 html {
   scroll-behavior: smooth;
+  background: #0a0e27;
 }
 
 /* Outer Space Animations */
@@ -204,19 +205,10 @@ html {
 
 body {
   color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-    135deg,
-    rgb(15, 23, 42),
-    rgb(30, 20, 45),
-    rgb(2, 6, 23),
-    rgb(15, 30, 50),
-    rgb(15, 23, 42)
-  );
-  background-size: 400% 400%;
-  animation: gradientShift 15s ease infinite;
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
+  background: transparent;
 }
 
 /* Animated orbs for background */
@@ -378,7 +370,6 @@ html {
 
   .content-wrapper {
     position: relative;
-    z-index: 2;
   }
 }
 
