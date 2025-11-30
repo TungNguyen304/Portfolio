@@ -14,14 +14,150 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Animated Background Gradients */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes colorCycle {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    filter: hue-rotate(30deg);
+  }
+  100% {
+    filter: hue-rotate(0deg);
+  }
+}
+
+@keyframes floatOrb {
+  0%, 100% {
+    transform: translate(0px, 0px);
+    opacity: 0.3;
+  }
+  25% {
+    transform: translate(30px, -40px);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate(-20px, -60px);
+    opacity: 0.3;
+  }
+  75% {
+    transform: translate(-30px, -20px);
+    opacity: 0.4;
+  }
+}
+
+@keyframes floatOrb2 {
+  0%, 100% {
+    transform: translate(0px, 0px);
+    opacity: 0.2;
+  }
+  33% {
+    transform: translate(-50px, 50px);
+    opacity: 0.4;
+  }
+  66% {
+    transform: translate(50px, -50px);
+    opacity: 0.3;
+  }
+}
+
+@keyframes floatOrb3 {
+  0%, 100% {
+    transform: translate(0px, 0px);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate(40px, 40px);
+    opacity: 0.45;
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 40px rgba(14, 165, 233, 0.15), 0 0 80px rgba(168, 85, 247, 0.05);
+  }
+  50% {
+    box-shadow: 0 0 60px rgba(14, 165, 233, 0.25), 0 0 120px rgba(168, 85, 247, 0.15);
+  }
+}
+
 body {
   color: rgb(var(--foreground-rgb));
   background: linear-gradient(
-    to bottom,
-    rgb(var(--background-start-rgb)),
-    rgb(var(--background-end-rgb))
+    135deg,
+    rgb(15, 23, 42),
+    rgb(30, 20, 45),
+    rgb(2, 6, 23),
+    rgb(15, 30, 50),
+    rgb(15, 23, 42)
   );
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
   min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Animated orbs for background */
+body::before {
+  content: '';
+  position: fixed;
+  top: 10%;
+  left: 10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.1) 0%, rgba(14, 165, 233, 0) 70%);
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: floatOrb 25s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  bottom: 20%;
+  right: 5%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.08) 0%, rgba(168, 85, 247, 0) 70%);
+  border-radius: 50%;
+  filter: blur(100px);
+  animation: floatOrb2 20s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+html::before {
+  content: '';
+  position: fixed;
+  top: 50%;
+  right: 10%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(219, 34, 208, 0.07) 0%, rgba(219, 34, 208, 0) 70%);
+  border-radius: 50%;
+  filter: blur(90px);
+  animation: floatOrb3 30s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+html {
+  animation: colorCycle 20s ease-in-out infinite;
 }
 
 @layer utilities {
@@ -39,10 +175,12 @@ body {
 
   .glow {
     box-shadow: 0 0 40px rgba(14, 165, 233, 0.15);
+    animation: pulseGlow 4s ease-in-out infinite;
   }
 
   .glow-accent {
     box-shadow: 0 0 60px rgba(168, 85, 247, 0.2);
+    animation: pulseGlow 5s ease-in-out infinite;
   }
 
   .line-clamp-3 {
@@ -50,6 +188,11 @@ body {
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
+  }
+
+  .content-wrapper {
+    position: relative;
+    z-index: 1;
   }
 }
 

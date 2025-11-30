@@ -54,6 +54,9 @@ npm start  # Production server
 ```
 
 ## Recent Changes
+- November 30, 2025: Added automatic continuous color animations throughout the page (floating orbs, gradient shifts, pulsing glows)
+- November 30, 2025: Redesigned projects section with 3-column grid layout (no collapse/expand), clickable project names open live links
+- November 30, 2025: Displayed all 12 projects in portfolio (was only showing 4 featured)
 - November 30, 2025: Reverted to fast, static version - removed database and admin functionality for maximum speed
 - November 30, 2025: Cleaned up all unnecessary packages (Prisma, database, email services)
 - November 30, 2025: Restored hardcoded data in all components for instant page loads

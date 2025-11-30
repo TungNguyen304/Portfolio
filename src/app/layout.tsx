@@ -15,7 +15,9 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body className="antialiased bg-dark-950 text-white">
-        {children}
+        <div className="content-wrapper">
+          {children}
+        </div>
       </body>
     </html>
   );
