@@ -54,6 +54,7 @@ const projects = [
     technologies: ["React.js", "Node.js", "NestJS", "Nginx", "PM2"],
     teamSize: 10,
     link: "https://stour.devflow.io.vn/",
+    featured: true,
   },
   {
     name: "Cryptonomics",
@@ -63,6 +64,7 @@ const projects = [
     technologies: ["Angular", "Java Spring", "PostgreSQL", "MySQL", "REST APIs"],
     teamSize: 20,
     link: "https://ex.z.com/",
+    featured: true,
   },
   {
     name: "ShadeOfHue",
@@ -72,6 +74,7 @@ const projects = [
     technologies: ["WordPress", "XAMPP", "Apache", "SQL"],
     teamSize: 4,
     link: "https://shadeofhue.com/",
+    featured: true,
   },
   {
     name: "MEO",
@@ -80,6 +83,7 @@ const projects = [
     description: "Allows users to create a store on Google Maps through MEO, manage and control the store.",
     technologies: ["Ruby", "Rails", "jQuery", "Google Maps API"],
     teamSize: 20,
+    featured: true,
   },
   {
     name: "Oyaizu",
@@ -88,6 +92,7 @@ const projects = [
     description: "Membership and store management system that allows people to search and view store information.",
     technologies: ["Vue 3", "PHP", "Nginx", "Google Maps"],
     teamSize: 10,
+    featured: true,
   },
   {
     name: "HousePay",
@@ -96,6 +101,7 @@ const projects = [
     description: "System for managing store businesses with management, payment, and deposit functions.",
     technologies: ["Vue 3", "PHP", "Nginx"],
     teamSize: 10,
+    featured: true,
   },
   {
     name: "Green Destination",
@@ -104,6 +110,7 @@ const projects = [
     description: "System for managing tourist destinations that meet safety and environmentally friendly standards.",
     technologies: ["React", "Java Spring", "Lowcode"],
     teamSize: 8,
+    featured: true,
   },
   {
     name: "Marketing Platform",
@@ -112,6 +119,7 @@ const projects = [
     description: "Platform for managing marketing campaigns and analyzing performance metrics.",
     technologies: ["React", "Node.js", "PostgreSQL"],
     teamSize: 6,
+    featured: true,
   },
 ];
 
@@ -134,16 +142,16 @@ export default function Projects() {
           className="text-center mb-12"
         >
           <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-            Featured <span className="text-gradient">Projects</span>
+            My <span className="text-gradient">Projects</span>
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-primary-500 to-accent-purple mx-auto rounded-full" />
           <p className="text-dark-400 mt-4 max-w-2xl mx-auto text-sm sm:text-base">
-            A selection of my recent and notable projects, showcasing my expertise in full-stack development
+            A comprehensive showcase of my recent and notable projects, demonstrating my expertise across multiple technologies and domains
           </p>
         </motion.div>
 
         <div className="space-y-4">
-          {featuredProjects.map((project, index) => (
+          {projects.map((project, index) => (
             <motion.div
               key={project.name}
               initial={{ opacity: 0, y: 20 }}
