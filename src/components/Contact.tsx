@@ -122,7 +122,7 @@ export default function Contact() {
                 <label className="text-sm font-medium text-dark-200 mb-2 block">Name</label>
                 <input
                   type="text"
-                  className="w-full bg-dark-800 border border-dark-700 rounded-lg px-4 py-2 text-dark-100 placeholder-dark-500 focus:outline-none focus:border-primary-500"
+                  className="w-full bg-dark-800/5 border border-dark-700/30 rounded-lg px-4 py-2 text-dark-100 placeholder-dark-500 focus:outline-none focus:border-primary-500"
                   placeholder="Your name"
                 />
               </div>
@@ -130,14 +130,14 @@ export default function Contact() {
                 <label className="text-sm font-medium text-dark-200 mb-2 block">Email</label>
                 <input
                   type="email"
-                  className="w-full bg-dark-800 border border-dark-700 rounded-lg px-4 py-2 text-dark-100 placeholder-dark-500 focus:outline-none focus:border-primary-500"
+                  className="w-full bg-dark-800/5 border border-dark-700/30 rounded-lg px-4 py-2 text-dark-100 placeholder-dark-500 focus:outline-none focus:border-primary-500"
                   placeholder="your@email.com"
                 />
               </div>
               <div>
                 <label className="text-sm font-medium text-dark-200 mb-2 block">Message</label>
                 <textarea
-                  className="w-full bg-dark-800 border border-dark-700 rounded-lg px-4 py-2 text-dark-100 placeholder-dark-500 focus:outline-none focus:border-primary-500 min-h-32 resize-none"
+                  className="w-full bg-dark-800/5 border border-dark-700/30 rounded-lg px-4 py-2 text-dark-100 placeholder-dark-500 focus:outline-none focus:border-primary-500 min-h-32 resize-none"
                   placeholder="Your message..."
                 />
               </div>

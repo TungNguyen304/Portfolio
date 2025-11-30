@@ -70,7 +70,7 @@ export default function Education() {
                     {["Software Development", "Web Technologies", "Databases", "Programming"].map((area) => (
                       <span
                         key={area}
-                        className="px-2 py-1 bg-dark-800/50 text-dark-300 text-xs rounded border border-dark-700/50"
+                        className="px-2 py-1 bg-dark-800/5 text-dark-300 text-xs rounded border border-dark-700/30"
                       >
                         {area}
                       </span>
@@ -118,7 +118,7 @@ export default function Education() {
                   </div>
                 </div>
 
-                <div className="bg-dark-800/30 rounded-lg p-4 border border-dark-700/30">
+                <div className="bg-dark-800/5 rounded-lg p-4 border border-dark-700/30">
                   <p className="text-xs text-dark-400">
                     Consistently recognized for technical excellence and contributing to team success through innovative solutions and mentoring.
                   </p>
