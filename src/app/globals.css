@@ -96,12 +96,12 @@ html {
   }
 }
 
-@keyframes twinkle {
+@keyframes twinkleStars {
   0%, 100% {
     opacity: 0.2;
   }
   50% {
-    opacity: 1;
+    opacity: 0.9;
   }
 }
 
@@ -232,7 +232,7 @@ body::before {
   filter: blur(80px);
   animation: floatOrb 25s ease-in-out infinite;
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
 }
 
 body::after {
@@ -247,7 +247,7 @@ body::after {
   filter: blur(100px);
   animation: floatOrb2 20s ease-in-out infinite;
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
 }
 
 html::before {
@@ -262,7 +262,7 @@ html::before {
   filter: blur(90px);
   animation: floatOrb3 30s ease-in-out infinite;
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
 }
 
 html {
@@ -326,6 +326,26 @@ html {
   opacity: 0.25;
 }
 
+/* Star grid twinkling stars */
+.star-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(10, 1fr);
+}
+
+.star-point {
+  width: 1px;
+  height: 1px;
+  background: white;
+  border-radius: 50%;
+  margin: auto;
+  animation: twinkleStars calc(2s + (var(--star-index) * 0.1s)) ease-in-out infinite;
+  opacity: 0.6;
+  box-shadow: 0 0 3px rgba(255, 255, 255, 0.5);
+}
+
 @layer utilities {
   .text-gradient {
     @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-400 via-accent-purple to-accent-pink;
@@ -358,7 +378,7 @@ html {
 
   .content-wrapper {
     position: relative;
-    z-index: 1;
+    z-index: 2;
   }
 }
 
