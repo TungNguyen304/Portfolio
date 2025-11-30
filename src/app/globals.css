@@ -12,7 +12,13 @@
 
 html {
   scroll-behavior: smooth;
-  background: #050812;
+  background: #000;
+}
+
+@layer components {
+  .bg-space-background {
+    background-image: url('/space-bg.jpg');
+  }
 }
 
 /* Outer Space Star Animations */
