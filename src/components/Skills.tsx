@@ -138,14 +138,15 @@ export default function Skills() {
                           <Icon className="text-2xl text-primary-400 group-hover:text-primary-300 transition-colors" />
                         </div>
                         <h4 className="text-sm font-semibold text-dark-100 mb-2">{skill.name}</h4>
-                        <motion.p
-                          className="text-lg font-bold text-primary-400 mt-2"
-                          initial={isInView ? { opacity: 0 } : { opacity: 1 }}
-                          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-                          transition={{ duration: 0.5, delay: categoryIndex * 0.1 + skillIndex * 0.05 }}
-                        >
-                          {skill.level}%
-                        </motion.p>
+                        <div className="w-full h-1.5 bg-dark-700 rounded-full overflow-hidden">
+                          <motion.div
+                            className="h-full bg-gradient-to-r from-primary-500 to-accent-purple"
+                            initial={{ width: 0 }}
+                            animate={isInView ? { width: `${skill.level}%` } : { width: 0 }}
+                            transition={{ duration: 0.8, delay: categoryIndex * 0.1 + skillIndex * 0.05 }}
+                          />
+                        </div>
+                        <p className="text-xs text-dark-400 mt-2">{skill.level}%</p>
                       </motion.div>
                     </motion.div>
                   );
