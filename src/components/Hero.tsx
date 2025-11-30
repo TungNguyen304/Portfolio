@@ -22,7 +22,7 @@ export default function Hero() {
         <motion.div
           initial={mounted ? { opacity: 0, scale: 0.9 } : { opacity: 1, scale: 1 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.3 }}
           className="mb-6"
         >
           <div className="w-28 h-28 sm:w-36 sm:h-36 mx-auto rounded-full bg-gradient-to-br from-primary-500 via-accent-purple to-accent-pink p-1">
@@ -35,7 +35,7 @@ export default function Hero() {
         <motion.p
           initial={mounted ? { opacity: 0, y: 15 } : { opacity: 1, y: 0 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
+          transition={{ duration: 0.3, delay: 0.05 }}
           className="text-primary-400 text-base sm:text-lg font-medium mb-3"
         >
           Hello, I&apos;m
@@ -44,7 +44,7 @@ export default function Hero() {
         <motion.h1
           initial={mounted ? { opacity: 0, y: 15 } : { opacity: 1, y: 0 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
+          transition={{ duration: 0.3, delay: 0.1 }}
           className="text-4xl sm:text-5xl md:text-6xl font-bold mb-4"
         >
           <span className="text-gradient">Nguyễn Văn Tùng</span>
@@ -53,7 +53,7 @@ export default function Hero() {
         <motion.h2
           initial={mounted ? { opacity: 0, y: 15 } : { opacity: 1, y: 0 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
+          transition={{ duration: 0.3, delay: 0.08 }}
           className="text-xl sm:text-2xl md:text-3xl font-semibold text-dark-200 mb-5"
         >
           FullStack Developer
@@ -62,7 +62,7 @@ export default function Hero() {
         <motion.p
           initial={mounted ? { opacity: 0, y: 15 } : { opacity: 1, y: 0 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
+          transition={{ duration: 0.3, delay: 0.1 }}
           className="text-dark-400 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed"
         >
           Passionate Full-Stack Developer with expertise in React, Vue, Angular, and Node.js. 
@@ -73,7 +73,7 @@ export default function Hero() {
         <motion.div
           initial={mounted ? { opacity: 0, y: 15 } : { opacity: 1, y: 0 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
+          transition={{ duration: 0.3, delay: 0.25 }}
           className="flex flex-col sm:flex-row gap-4 justify-center items-center"
         >
           <motion.a

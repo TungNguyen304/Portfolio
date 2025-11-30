@@ -12,140 +12,34 @@
 
 html {
   scroll-behavior: smooth;
-  background: #0a0e27;
+  background: #050812;
 }
 
-/* Outer Space Animations */
-@keyframes spaceShift {
-  0% {
-    background-position: 0% 0%;
-  }
-  50% {
-    background-position: 100% 100%;
-  }
-  100% {
-    background-position: 0% 0%;
-  }
-}
-
-@keyframes nebulaDrift1 {
-  0% {
-    transform: translate(0, 0) rotate(0deg);
-    opacity: 0.3;
-  }
-  50% {
-    opacity: 0.6;
-  }
-  100% {
-    transform: translate(50px, -50px) rotate(180deg);
-    opacity: 0.3;
-  }
-}
-
-@keyframes nebulaDrift2 {
-  0% {
-    transform: translate(0, 0) rotate(0deg);
-    opacity: 0.25;
-  }
-  50% {
-    opacity: 0.5;
-  }
-  100% {
-    transform: translate(-80px, 60px) rotate(180deg);
-    opacity: 0.25;
-  }
-}
-
-@keyframes nebulaDrift3 {
-  0% {
-    transform: translate(0, 0) rotate(0deg);
-    opacity: 0.2;
-  }
-  50% {
-    opacity: 0.45;
-  }
-  100% {
-    transform: translate(100px, 30px) rotate(-180deg);
-    opacity: 0.2;
-  }
-}
-
-@keyframes starField1 {
-  0% {
-    transform: translateY(0px);
-  }
-  100% {
-    transform: translateY(-100px);
-  }
-}
-
-@keyframes starField2 {
-  0% {
-    transform: translateY(0px);
-  }
-  100% {
-    transform: translateY(100px);
-  }
-}
-
-@keyframes starField3 {
-  0% {
-    transform: translateX(0px);
-  }
-  100% {
-    transform: translateX(100px);
-  }
-}
-
-@keyframes twinkleStars {
+/* Outer Space Star Animations */
+@keyframes twinkleStar {
   0%, 100% {
-    opacity: 0.2;
+    opacity: 0.3;
   }
   50% {
-    opacity: 0.9;
+    opacity: 1;
   }
 }
 
-@keyframes spaceColorCycle {
+@keyframes driftSlow {
   0% {
-    background-color: #0a0e27;
-  }
-  25% {
-    background-color: #0f0a2e;
-  }
-  50% {
-    background-color: #1a0a2e;
-  }
-  75% {
-    background-color: #0f0a2e;
+    transform: translateY(0px);
   }
   100% {
-    background-color: #0a0e27;
+    transform: translateY(-20px);
   }
 }
 
-/* Animated Gradient Background */
-@keyframes gradientShift {
-  0% {
-    background-position: 0% 50%;
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 40px rgba(14, 165, 233, 0.15), 0 0 80px rgba(168, 85, 247, 0.05);
   }
   50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-@keyframes colorCycle {
-  0% {
-    filter: hue-rotate(0deg);
-  }
-  50% {
-    filter: hue-rotate(30deg);
-  }
-  100% {
-    filter: hue-rotate(0deg);
+    box-shadow: 0 0 60px rgba(14, 165, 233, 0.25), 0 0 120px rgba(168, 85, 247, 0.15);
   }
 }
 
@@ -191,15 +85,6 @@ html {
   50% {
     transform: translate(40px, 40px);
     opacity: 0.45;
-  }
-}
-
-@keyframes pulseGlow {
-  0%, 100% {
-    box-shadow: 0 0 40px rgba(14, 165, 233, 0.15), 0 0 80px rgba(168, 85, 247, 0.05);
-  }
-  50% {
-    box-shadow: 0 0 60px rgba(14, 165, 233, 0.25), 0 0 120px rgba(168, 85, 247, 0.15);
   }
 }
 
@@ -257,85 +142,36 @@ html::before {
   z-index: 1;
 }
 
-html {
-  animation: colorCycle 20s ease-in-out infinite;
-}
-
 /* Space Background */
 .bg-animated-space {
-  background: linear-gradient(45deg, #0a0e27 0%, #0f0a2e 25%, #1a0a2e 50%, #0f0a2e 75%, #0a0e27 100%);
-  background-size: 400% 400%;
-  animation: spaceColorCycle 30s ease-in-out infinite, spaceShift 40s ease infinite;
+  background: #050812;
 }
 
 .nebula {
-  filter: blur(120px);
-  mix-blend-mode: screen;
-  opacity: 0.3;
-}
-
-.nebula-1 {
-  background: radial-gradient(ellipse at 20% 50%, rgba(99, 102, 241, 0.4) 0%, transparent 50%);
-  animation: nebulaDrift1 40s ease-in-out infinite;
-}
-
-.nebula-2 {
-  background: radial-gradient(ellipse at 80% 30%, rgba(139, 92, 246, 0.3) 0%, transparent 50%);
-  animation: nebulaDrift2 50s ease-in-out infinite;
-}
-
-.nebula-3 {
-  background: radial-gradient(ellipse at 40% 80%, rgba(168, 85, 247, 0.2) 0%, transparent 50%);
-  animation: nebulaDrift3 60s ease-in-out infinite;
+  display: none;
 }
 
 .stars {
-  background-image: 
-    radial-gradient(2px 2px at 20% 30%, white, rgba(255, 255, 255, 0.2) 2px, transparent 40px),
-    radial-gradient(2px 2px at 60% 70%, white, rgba(255, 255, 255, 0.2) 2px, transparent 40px),
-    radial-gradient(1px 1px at 50% 50%, white, rgba(255, 255, 255, 0.2) 1px, transparent 30px),
-    radial-gradient(1px 1px at 80% 10%, white, rgba(255, 255, 255, 0.2) 1px, transparent 30px),
-    radial-gradient(2px 2px at 90% 60%, white, rgba(255, 255, 255, 0.2) 2px, transparent 40px),
-    radial-gradient(1px 1px at 30% 80%, white, rgba(255, 255, 255, 0.2) 1px, transparent 30px),
-    radial-gradient(1px 1px at 10% 10%, white, rgba(255, 255, 255, 0.2) 1px, transparent 30px),
-    radial-gradient(2px 2px at 40% 40%, white, rgba(255, 255, 255, 0.2) 2px, transparent 40px);
-  background-size: 200% 200%;
-  background-repeat: repeat;
+  background: transparent;
 }
 
-.stars-1 {
-  animation: starField1 100s linear infinite;
-  opacity: 0.5;
-}
-
-.stars-2 {
-  animation: starField2 120s linear infinite;
-  opacity: 0.3;
-}
-
-.stars-3 {
-  animation: starField3 150s linear infinite;
-  opacity: 0.25;
-}
-
-/* Star grid twinkling stars */
 .star-grid {
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  grid-template-rows: repeat(10, 1fr);
+  grid-template-columns: repeat(20, 1fr);
+  grid-template-rows: repeat(20, 1fr);
 }
 
 .star-point {
-  width: 1px;
-  height: 1px;
+  width: 2px;
+  height: 2px;
   background: white;
   border-radius: 50%;
   margin: auto;
-  animation: twinkleStars calc(2s + (var(--star-index) * 0.1s)) ease-in-out infinite;
-  opacity: 0.6;
-  box-shadow: 0 0 3px rgba(255, 255, 255, 0.5);
+  animation: twinkleStar;
+  opacity: 0.8;
+  box-shadow: 0 0 3px rgba(255, 255, 255, 0.8);
 }
 
 @layer utilities {

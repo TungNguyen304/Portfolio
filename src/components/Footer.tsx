@@ -47,7 +47,7 @@ export default function Footer() {
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.2 }}
+            transition={{ duration: 0.4, delay: 0.1 }}
             className="text-center md:text-right"
           >
             <p className="text-dark-500 text-sm flex items-center justify-center md:justify-end gap-1">
