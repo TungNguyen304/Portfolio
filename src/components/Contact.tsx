@@ -2,8 +2,8 @@
 
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef } from "react";
-import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaFacebook, FaDownload } from "react-icons/fa";
+import { useRef, useState } from "react";
+import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaFacebook } from "react-icons/fa";
 import { HiPaperAirplane } from "react-icons/hi";
 
 const contactInfo = [
@@ -40,6 +40,31 @@ const contactInfo = [
 export default function Contact() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const [formData, setFormData] = useState({ name: "", email: "", phone: "", message: "" });
+  const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      if (res.ok) {
+        setSubmitted(true);
+        setFormData({ name: "", email: "", phone: "", message: "" });
+        setTimeout(() => setSubmitted(false), 5000);
+      }
+    } catch (error) {
+      console.error("Form submission error:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <section id="contact" className="py-20 relative" ref={ref}>
@@ -94,82 +119,71 @@ export default function Contact() {
                 </motion.a>
               ))}
             </div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
-              transition={{ delay: 0.6 }}
-              className="mt-6"
-            >
-              <a
-                href="/Nguyen-Van-Tung-CV.pdf"
-                download
-                className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-500 to-accent-purple text-white rounded-xl font-medium hover:shadow-lg hover:shadow-primary-500/25 transition-all duration-300 text-sm"
-              >
-                <FaDownload size={14} />
-                Download Full CV
-              </a>
-            </motion.div>
           </motion.div>
 
-          <motion.div
+          <motion.form
+            onSubmit={handleSubmit}
             initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+            className="space-y-4"
           >
-            <div className="glass-card p-6">
-              <h3 className="text-lg font-semibold mb-5 text-dark-100">Send a Message</h3>
-
-              <form className="space-y-4">
-                <div className="grid sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-dark-400 text-xs mb-1.5">Name</label>
-                    <input
-                      type="text"
-                      className="w-full px-3 py-2.5 bg-dark-800/50 border border-dark-700/50 rounded-lg text-dark-200 placeholder-dark-500 focus:outline-none focus:border-primary-500/50 transition-colors text-sm"
-                      placeholder="Your name"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-dark-400 text-xs mb-1.5">Email</label>
-                    <input
-                      type="email"
-                      className="w-full px-3 py-2.5 bg-dark-800/50 border border-dark-700/50 rounded-lg text-dark-200 placeholder-dark-500 focus:outline-none focus:border-primary-500/50 transition-colors text-sm"
-                      placeholder="Your email"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-dark-400 text-xs mb-1.5">Subject</label>
-                  <input
-                    type="text"
-                    className="w-full px-3 py-2.5 bg-dark-800/50 border border-dark-700/50 rounded-lg text-dark-200 placeholder-dark-500 focus:outline-none focus:border-primary-500/50 transition-colors text-sm"
-                    placeholder="Subject"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-dark-400 text-xs mb-1.5">Message</label>
-                  <textarea
-                    rows={4}
-                    className="w-full px-3 py-2.5 bg-dark-800/50 border border-dark-700/50 rounded-lg text-dark-200 placeholder-dark-500 focus:outline-none focus:border-primary-500/50 transition-colors resize-none text-sm"
-                    placeholder="Your message"
-                  />
-                </div>
-
-                <motion.button
-                  type="submit"
-                  className="w-full py-3 bg-gradient-to-r from-primary-500 to-accent-purple text-white rounded-lg font-medium hover:shadow-lg hover:shadow-primary-500/25 transition-all duration-300 flex items-center justify-center gap-2 text-sm"
-                  whileHover={{ scale: 1.01 }}
-                  whileTap={{ scale: 0.99 }}
-                >
-                  <HiPaperAirplane size={16} />
-                  Send Message
-                </motion.button>
-              </form>
+            <div>
+              <label className="text-sm font-medium text-dark-200 mb-2 block">Name</label>
+              <input
+                type="text"
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                className="w-full glass-card px-4 py-3 rounded-lg text-dark-100 placeholder-dark-500 focus:outline-none focus:border-primary-500"
+                placeholder="Your name"
+                required
+              />
             </div>
-          </motion.div>
+            <div>
+              <label className="text-sm font-medium text-dark-200 mb-2 block">Email</label>
+              <input
+                type="email"
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                className="w-full glass-card px-4 py-3 rounded-lg text-dark-100 placeholder-dark-500 focus:outline-none focus:border-primary-500"
+                placeholder="your@email.com"
+                required
+              />
+            </div>
+            <div>
+              <label className="text-sm font-medium text-dark-200 mb-2 block">Phone (optional)</label>
+              <input
+                type="tel"
+                value={formData.phone}
+                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                className="w-full glass-card px-4 py-3 rounded-lg text-dark-100 placeholder-dark-500 focus:outline-none focus:border-primary-500"
+                placeholder="Your phone"
+              />
+            </div>
+            <div>
+              <label className="text-sm font-medium text-dark-200 mb-2 block">Message</label>
+              <textarea
+                value={formData.message}
+                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                className="w-full glass-card px-4 py-3 rounded-lg text-dark-100 placeholder-dark-500 focus:outline-none focus:border-primary-500 min-h-32 resize-none"
+                placeholder="Your message..."
+                required
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full px-6 py-3 bg-gradient-to-r from-primary-500 to-accent-purple text-white rounded-lg font-semibold hover:shadow-lg hover:shadow-primary-500/25 transition-all duration-300 disabled:opacity-50 flex items-center justify-center gap-2"
+            >
+              <HiPaperAirplane size={16} />
+              {loading ? "Sending..." : "Send Message"}
+            </button>
+            {submitted && (
+              <div className="bg-accent-emerald/20 border border-accent-emerald text-accent-emerald px-4 py-3 rounded-lg text-sm text-center">
+                ✓ Message sent successfully! I'll get back to you soon.
+              </div>
+            )}
+          </motion.form>
         </div>
       </div>
     </section>

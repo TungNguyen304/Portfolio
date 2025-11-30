@@ -7,17 +7,16 @@ export default function AdminDashboard() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [activeTab, setActiveTab] = useState('projects');
-  const [projects, setProjects] = useState<any[]>([]);
+  const [data, setData] = useState<any>({ projects: [], experience: [], skills: [], education: [], contacts: [] });
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    // Check if already authenticated
     const checkAuth = async () => {
       try {
         const res = await fetch('/api/projects');
         if (res.ok) {
           setIsAuthenticated(true);
-          loadProjects();
+          loadAllData();
         }
       } catch (error) {
         console.error('Auth check failed:', error);
@@ -26,15 +25,18 @@ export default function AdminDashboard() {
     checkAuth();
   }, []);
 
-  const loadProjects = async () => {
+  const loadAllData = async () => {
     try {
-      const res = await fetch('/api/projects');
-      if (res.ok) {
-        const data = await res.json();
-        setProjects(data);
-      }
+      const [projects, experience, skills, education, contacts] = await Promise.all([
+        fetch('/api/projects').then(r => r.json()),
+        fetch('/api/experience').then(r => r.json()),
+        fetch('/api/skills').then(r => r.json()),
+        fetch('/api/education').then(r => r.json()),
+        fetch('/api/contact').then(r => r.json()),
+      ]);
+      setData({ projects, experience, skills, education, contacts });
     } catch (error) {
-      console.error('Failed to load projects:', error);
+      console.error('Failed to load data:', error);
     }
   };
 
@@ -52,7 +54,7 @@ export default function AdminDashboard() {
         setIsAuthenticated(true);
         setEmail('');
         setPassword('');
-        loadProjects();
+        loadAllData();
       } else {
         alert('Login failed');
       }
@@ -65,7 +67,8 @@ export default function AdminDashboard() {
     return (
       <div className="min-h-screen bg-dark-950 flex items-center justify-center">
         <div className="bg-dark-900 border border-dark-700 rounded-2xl p-8 w-full max-w-md">
-          <h1 className="text-2xl font-bold text-gradient mb-6">Admin Login</h1>
+          <h1 className="text-2xl font-bold text-gradient mb-2">Admin Login</h1>
+          <p className="text-dark-400 text-sm mb-6">Email: admin@example.com | Password: admin123</p>
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
               <label className="block text-dark-300 mb-2">Email</label>
@@ -113,12 +116,12 @@ export default function AdminDashboard() {
           </button>
         </div>
 
-        <div className="flex gap-4 mb-8 border-b border-dark-700">
-          {['projects', 'experience', 'skills', 'education', 'contact'].map((tab) => (
+        <div className="flex gap-4 mb-8 border-b border-dark-700 overflow-x-auto">
+          {['projects', 'experience', 'skills', 'education', 'contacts'].map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`px-4 py-2 capitalize font-semibold border-b-2 transition ${
+              className={`px-4 py-2 capitalize font-semibold border-b-2 transition whitespace-nowrap ${
                 activeTab === tab
                   ? 'border-primary-500 text-primary-400'
                   : 'border-transparent text-dark-400 hover:text-dark-200'
@@ -132,62 +135,95 @@ export default function AdminDashboard() {
         <div className="bg-dark-900 border border-dark-700 rounded-2xl p-6">
           {activeTab === 'projects' && (
             <div>
-              <h2 className="text-xl font-bold mb-4">Manage Projects</h2>
-              <p className="text-dark-400 mb-4">Total: {projects.length} projects</p>
-              <div className="space-y-4 max-h-96 overflow-y-auto">
-                {projects.map((project) => (
-                  <div key={project.id} className="bg-dark-800 p-4 rounded-lg flex justify-between items-center">
-                    <div>
-                      <h3 className="font-semibold">{project.title}</h3>
-                      <p className="text-sm text-dark-400">{project.description}</p>
-                    </div>
-                    <div className="space-x-2">
-                      <button className="bg-blue-600 px-3 py-1 rounded text-sm hover:bg-blue-700">Edit</button>
-                      <button className="bg-red-600 px-3 py-1 rounded text-sm hover:bg-red-700">Delete</button>
+              <h2 className="text-xl font-bold mb-4">Projects ({data.projects.length})</h2>
+              <div className="space-y-3 max-h-96 overflow-y-auto">
+                {data.projects.map((project: any) => (
+                  <div key={project.id} className="bg-dark-800 p-4 rounded-lg">
+                    <h3 className="font-semibold text-primary-400">{project.title}</h3>
+                    <p className="text-sm text-dark-400 mt-1">{project.description}</p>
+                    <div className="flex flex-wrap gap-1 mt-2">
+                      {project.technologies?.map((tech: string) => (
+                        <span key={tech} className="text-xs bg-dark-700 px-2 py-1 rounded">{tech}</span>
+                      ))}
                     </div>
                   </div>
                 ))}
               </div>
-              <button className="mt-4 bg-primary-500 px-4 py-2 rounded-lg font-semibold hover:bg-primary-600">
-                + Add Project
-              </button>
             </div>
           )}
 
           {activeTab === 'experience' && (
             <div>
-              <h2 className="text-xl font-bold mb-4">Manage Experience</h2>
-              <p className="text-dark-400">Experience management coming soon...</p>
-              <button className="mt-4 bg-primary-500 px-4 py-2 rounded-lg font-semibold hover:bg-primary-600">
-                + Add Experience
-              </button>
+              <h2 className="text-xl font-bold mb-4">Experience ({data.experience.length})</h2>
+              <div className="space-y-3 max-h-96 overflow-y-auto">
+                {data.experience.map((exp: any) => (
+                  <div key={exp.id} className="bg-dark-800 p-4 rounded-lg">
+                    <h3 className="font-semibold text-primary-400">{exp.position}</h3>
+                    <p className="text-sm text-dark-300">{exp.company}</p>
+                    <p className="text-xs text-dark-500 mt-1">{new Date(exp.startDate).toLocaleDateString()} - {exp.endDate ? new Date(exp.endDate).toLocaleDateString() : 'Present'}</p>
+                    <p className="text-sm text-dark-400 mt-2">{exp.description}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           )}
 
           {activeTab === 'skills' && (
             <div>
-              <h2 className="text-xl font-bold mb-4">Manage Skills</h2>
-              <p className="text-dark-400">Skills management coming soon...</p>
-              <button className="mt-4 bg-primary-500 px-4 py-2 rounded-lg font-semibold hover:bg-primary-600">
-                + Add Skill
-              </button>
+              <h2 className="text-xl font-bold mb-4">Skills ({data.skills.length})</h2>
+              <div className="space-y-2 max-h-96 overflow-y-auto">
+                {data.skills.map((skill: any) => (
+                  <div key={skill.id} className="bg-dark-800 p-3 rounded-lg flex justify-between items-center">
+                    <div>
+                      <span className="font-semibold">{skill.name}</span>
+                      <span className="text-xs text-dark-500 ml-2">({skill.category})</span>
+                    </div>
+                    <div className="w-24 h-2 bg-dark-700 rounded-full">
+                      <div className="h-full bg-primary-500 rounded-full" style={{ width: `${skill.level}%` }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           )}
 
           {activeTab === 'education' && (
             <div>
-              <h2 className="text-xl font-bold mb-4">Manage Education</h2>
-              <p className="text-dark-400">Education management coming soon...</p>
-              <button className="mt-4 bg-primary-500 px-4 py-2 rounded-lg font-semibold hover:bg-primary-600">
-                + Add Education
-              </button>
+              <h2 className="text-xl font-bold mb-4">Education ({data.education.length})</h2>
+              <div className="space-y-3 max-h-96 overflow-y-auto">
+                {data.education.map((edu: any) => (
+                  <div key={edu.id} className="bg-dark-800 p-4 rounded-lg">
+                    <h3 className="font-semibold text-primary-400">{edu.degree} in {edu.field}</h3>
+                    <p className="text-sm text-dark-300">{edu.school}</p>
+                    <p className="text-xs text-dark-500 mt-1">GPA: {edu.gpa}</p>
+                    <p className="text-xs text-dark-500">{new Date(edu.startDate).toLocaleDateString()} - {edu.endDate ? new Date(edu.endDate).toLocaleDateString() : 'Present'}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           )}
 
-          {activeTab === 'contact' && (
+          {activeTab === 'contacts' && (
             <div>
-              <h2 className="text-xl font-bold mb-4">Contact Messages</h2>
-              <p className="text-dark-400">Contact form submissions will appear here...</p>
+              <h2 className="text-xl font-bold mb-4">Contact Messages ({data.contacts.length})</h2>
+              <div className="space-y-3 max-h-96 overflow-y-auto">
+                {data.contacts.length === 0 ? (
+                  <p className="text-dark-400">No messages yet</p>
+                ) : (
+                  data.contacts.map((contact: any) => (
+                    <div key={contact.id} className="bg-dark-800 p-4 rounded-lg">
+                      <div className="flex justify-between items-start mb-2">
+                        <h3 className="font-semibold text-primary-400">{contact.name}</h3>
+                        <span className="text-xs bg-dark-700 px-2 py-1 rounded">{contact.status}</span>
+                      </div>
+                      <p className="text-sm text-dark-300">{contact.email}</p>
+                      {contact.phone && <p className="text-sm text-dark-300">{contact.phone}</p>}
+                      <p className="text-sm text-dark-400 mt-2">{contact.message}</p>
+                      <p className="text-xs text-dark-500 mt-2">{new Date(contact.createdAt).toLocaleString()}</p>
+                    </div>
+                  ))
+                )}
+              </div>
             </div>
           )}
         </div>
