@@ -190,7 +190,7 @@ html::before {
   }
 
   .glass-card {
-    @apply bg-dark-800/30 backdrop-blur-lg border border-dark-700/30 rounded-2xl;
+    @apply bg-dark-800/10 backdrop-blur-lg border border-dark-700/10 rounded-2xl;
   }
 
   .glow {
