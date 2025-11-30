@@ -13,6 +13,8 @@ import {
   FaStripe,
   FaServer,
   FaTerminal,
+  FaLinux,
+  FaJenkins,
 } from "react-icons/fa";
 import {
   SiNextdotjs,
@@ -32,6 +34,7 @@ import {
   SiApache,
   SiDocker,
   SiVmware,
+  SiNginx,
 } from "react-icons/si";
 
 const skillCategories = [
@@ -70,8 +73,11 @@ const skillCategories = [
     title: "DevOps",
     color: "from-orange-500 to-red-500",
     skills: [
+      { name: "Nginx", icon: SiNginx, level: 85 },
       { name: "Docker", icon: SiDocker, level: 85 },
       { name: "Apache", icon: SiApache, level: 82 },
+      { name: "Jenkins", icon: FaJenkins, level: 78 },
+      { name: "Linux", icon: FaLinux, level: 80 },
       { name: "VMware", icon: SiVmware, level: 78 },
       { name: "MobaXterm", icon: FaTerminal, level: 80 },
       { name: "DreamHost", icon: FaServer, level: 75 },
