@@ -186,11 +186,11 @@ html::before {
   }
 
   .glass {
-    @apply bg-dark-800/5 backdrop-blur-xl border border-dark-700/5;
+    @apply bg-transparent backdrop-blur-xl border border-dark-700/50;
   }
 
   .glass-card {
-    @apply bg-dark-800/5 backdrop-blur-lg border border-dark-700/5 rounded-2xl;
+    @apply bg-transparent backdrop-blur-lg border border-dark-700/50 rounded-2xl;
   }
 
   .glow {

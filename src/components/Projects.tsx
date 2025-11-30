@@ -194,7 +194,7 @@ export default function Projects() {
                       {project.technologies.slice(0, 4).map((tech) => (
                         <span
                           key={tech}
-                          className="px-2 py-1 bg-dark-800/5 text-dark-300 text-xs rounded border border-dark-700/30"
+                          className="px-2 py-1 bg-transparent text-dark-300 text-xs rounded border border-dark-700/50"
                         >
                           {tech}
                         </span>
