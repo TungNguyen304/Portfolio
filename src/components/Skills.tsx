@@ -10,9 +10,9 @@ import {
   FaNodeJs,
   FaGitAlt,
   FaWordpress,
-  FaLinux,
   FaStripe,
-  FaJenkins,
+  FaServer,
+  FaTerminal,
 } from "react-icons/fa";
 import {
   SiNextdotjs,
@@ -25,12 +25,13 @@ import {
   SiNestjs,
   SiExpress,
   SiFirebase,
-  SiNginx,
   SiJira,
   SiHtml5,
   SiCss3,
-  SiPython,
   SiOpenai,
+  SiApache,
+  SiDocker,
+  SiVmware,
 } from "react-icons/si";
 
 const skillCategories = [
@@ -53,7 +54,6 @@ const skillCategories = [
       { name: "Node.js", icon: FaNodeJs, level: 90 },
       { name: "NestJS", icon: SiNestjs, level: 88 },
       { name: "Express", icon: SiExpress, level: 85 },
-      { name: "Python", icon: SiPython, level: 70 },
     ],
   },
   {
@@ -70,16 +70,20 @@ const skillCategories = [
     title: "DevOps",
     color: "from-orange-500 to-red-500",
     skills: [
-      { name: "Git", icon: FaGitAlt, level: 92 },
-      { name: "Nginx", icon: SiNginx, level: 85 },
-      { name: "Jenkins", icon: FaJenkins, level: 78 },
-      { name: "Linux", icon: FaLinux, level: 80 },
+      { name: "Docker", icon: SiDocker, level: 85 },
+      { name: "Apache", icon: SiApache, level: 82 },
+      { name: "VMware", icon: SiVmware, level: 78 },
+      { name: "MobaXterm", icon: FaTerminal, level: 80 },
+      { name: "DreamHost", icon: FaServer, level: 75 },
     ],
   },
   {
     title: "Tools",
     color: "from-yellow-500 to-amber-500",
     skills: [
+      { name: "Git", icon: FaGitAlt, level: 92 },
+      { name: "Firebase", icon: SiFirebase, level: 85 },
+      { name: "Google Maps", icon: FaServer, level: 88 },
       { name: "JIRA", icon: SiJira, level: 85 },
       { name: "WordPress", icon: FaWordpress, level: 82 },
       { name: "Stripe", icon: FaStripe, level: 80 },
