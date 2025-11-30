@@ -84,72 +84,44 @@ export default function Education() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="space-y-4"
+            transition={{ duration: 0.5, delay: 0.35 }}
           >
             <motion.div
-              className="glass-card p-5 group"
+              className="glass-card p-6 h-full relative overflow-hidden group"
               whileHover={{ y: -3 }}
               transition={{ duration: 0.2 }}
             >
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-accent-emerald to-green-500 flex items-center justify-center">
-                  <FaCertificate className="text-white text-lg" />
-                </div>
-                <div>
-                  <h4 className="text-base font-semibold text-dark-100">TOEIC Certificate</h4>
-                  <p className="text-dark-500 text-xs">SEP 2024</p>
-                </div>
-              </div>
-              <div className="flex items-end justify-between">
-                <p className="text-dark-400 text-sm">English Proficiency</p>
-                <p className="text-2xl font-bold text-accent-emerald">785</p>
-              </div>
-            </motion.div>
+              <div className="absolute inset-0 bg-gradient-to-br from-accent-purple/5 to-accent-pink/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-            <motion.div
-              className="glass-card p-5 group"
-              whileHover={{ y: -3 }}
-              transition={{ duration: 0.2 }}
-            >
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-accent-purple to-pink-500 flex items-center justify-center">
-                  <FaTrophy className="text-white text-lg" />
-                </div>
+              <div className="relative z-10 space-y-5">
                 <div>
-                  <h4 className="text-base font-semibold text-dark-100">Scientific Research</h4>
-                  <p className="text-dark-500 text-xs">JUL 2023</p>
+                  <div className="flex items-start gap-3 mb-4">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-accent-purple to-accent-pink flex items-center justify-center flex-shrink-0">
+                      <FaCertificate className="text-white text-lg" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-dark-100">TOEIC Certification</h4>
+                      <p className="text-sm text-dark-400">Score: 785/990</p>
+                    </div>
+                  </div>
                 </div>
-              </div>
-              <p className="text-dark-400 text-sm">
-                Third prize in scientific research competition at university level
-              </p>
-            </motion.div>
 
-            <motion.div
-              className="glass-card p-5"
-              whileHover={{ y: -3 }}
-              transition={{ duration: 0.2 }}
-            >
-              <h4 className="text-base font-semibold text-dark-100 mb-3">Languages</h4>
-              <div className="space-y-3">
                 <div>
-                  <div className="flex justify-between mb-1">
-                    <span className="text-dark-300 text-sm">Vietnamese</span>
-                    <span className="text-primary-400 text-xs">Native</span>
-                  </div>
-                  <div className="h-1.5 bg-dark-800 rounded-full">
-                    <div className="h-full w-full bg-gradient-to-r from-primary-500 to-accent-purple rounded-full" />
+                  <div className="flex items-start gap-3 mb-4">
+                    <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-accent-emerald to-green-500 flex items-center justify-center flex-shrink-0">
+                      <FaTrophy className="text-white text-lg" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-dark-100">Recognition</h4>
+                      <p className="text-sm text-dark-400">Best Developer Award</p>
+                    </div>
                   </div>
                 </div>
-                <div>
-                  <div className="flex justify-between mb-1">
-                    <span className="text-dark-300 text-sm">English</span>
-                    <span className="text-primary-400 text-xs">Professional</span>
-                  </div>
-                  <div className="h-1.5 bg-dark-800 rounded-full">
-                    <div className="h-full w-3/4 bg-gradient-to-r from-primary-500 to-accent-purple rounded-full" />
-                  </div>
+
+                <div className="bg-dark-800/30 rounded-lg p-4 border border-dark-700/30">
+                  <p className="text-xs text-dark-400">
+                    Consistently recognized for technical excellence and contributing to team success through innovative solutions and mentoring.
+                  </p>
                 </div>
               </div>
             </motion.div>

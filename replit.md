@@ -9,32 +9,17 @@ A modern, dark-themed personal CV/portfolio website for Nguyễn Văn Tùng, a F
 │   ├── app/
 │   │   ├── globals.css           # Global styles, Tailwind imports, custom utilities
 │   │   ├── layout.tsx            # Root layout with metadata
-│   │   ├── page.tsx              # Main page composing all sections
-│   │   ├── admin/                # Admin dashboard
-│   │   │   └── page.tsx          # Admin dashboard with data management
-│   │   └── api/                  # Backend API routes
-│   │       ├── auth/login        # Authentication endpoint
-│   │       ├── contact/          # Contact form submissions
-│   │       ├── projects/         # Projects CRUD operations
-│   │       ├── experience/       # Experience data
-│   │       ├── skills/           # Skills data
-│   │       └── education/        # Education data
-│   ├── components/
-│   │   ├── Navbar.tsx            # Navigation with admin button
-│   │   ├── Hero.tsx              # Hero section with name, title, CTA buttons
-│   │   ├── About.tsx             # About section with stats and certifications
-│   │   ├── Experience.tsx        # Work experience timeline
-│   │   ├── Projects.tsx          # Project cards with filtering
-│   │   ├── Skills.tsx            # Skills with animated progress bars
-│   │   ├── Education.tsx         # Education and certifications
-│   │   ├── Contact.tsx           # Contact form with database integration
-│   │   └── Footer.tsx            # Footer with social links
-│   └── lib/
-│       └── auth.ts               # Authentication utilities
-├── prisma/
-│   └── schema.prisma             # Database schema with Prisma ORM
-├── scripts/
-│   └── seed.ts                   # Database seeding script
+│   │   └── page.tsx              # Main page composing all sections
+│   └── components/
+│       ├── Navbar.tsx            # Navigation with smooth scroll links
+│       ├── Hero.tsx              # Hero section with name, title, CTA buttons
+│       ├── About.tsx             # About section with stats and certifications
+│       ├── Experience.tsx        # Work experience timeline
+│       ├── Projects.tsx          # Project cards with filtering
+│       ├── Skills.tsx            # Skills with animated progress bars
+│       ├── Education.tsx         # Education and certifications
+│       ├── Contact.tsx           # Contact form and info
+│       └── Footer.tsx            # Footer with social links
 ├── public/
 │   └── Nguyen-Van-Tung-CV.pdf    # Downloadable CV file
 ├── package.json                  # Dependencies and scripts
@@ -50,17 +35,12 @@ A modern, dark-themed personal CV/portfolio website for Nguyễn Văn Tùng, a F
 - **Smooth Animations**: Framer Motion for section reveals and interactions
 - **Interactive Components**: Skill bars, project cards, hover effects
 - **Downloadable CV**: PDF download button
-- **Admin Dashboard**: Manage all portfolio content (projects, experience, skills, education)
-- **Contact Form**: Saves submissions to database and sends email notifications
-- **Database-Backed**: PostgreSQL with Prisma ORM for content management
-- **Optimized Performance**: Next.js with server-side rendering
+- **Lightning Fast**: Static content, no database queries, optimized for speed
+- **Optimized Performance**: Next.js with server-side rendering and minimal dependencies
 
 ## Technologies Used
 - **Framework**: Next.js 14 with App Router
 - **Language**: TypeScript
-- **Database**: PostgreSQL (Neon) with Prisma ORM
-- **Authentication**: JWT tokens with bcryptjs hashing
-- **Email**: Nodemailer for contact notifications
 - **Styling**: Tailwind CSS with custom design tokens
 - **Animations**: Framer Motion
 - **Icons**: React Icons (FontAwesome, Simple Icons, Hero Icons)
@@ -74,10 +54,9 @@ npm start  # Production server
 ```
 
 ## Recent Changes
-- November 30, 2025: Created fully functional admin dashboard with database-backed content management
-- November 30, 2025: Built contact form that saves to database and sends email notifications
-- November 30, 2025: Created API endpoints for Projects, Experience, Skills, Education, and Contacts
-- November 30, 2025: Seeded database with all portfolio data (4 projects, 3 experiences, 13 skills, 1 education)
+- November 30, 2025: Reverted to fast, static version - removed database and admin functionality for maximum speed
+- November 30, 2025: Cleaned up all unnecessary packages (Prisma, database, email services)
+- November 30, 2025: Restored hardcoded data in all components for instant page loads
 - November 29, 2025: Fixed Framer Motion SSR rendering issues in Hero component using mounted state check
 - November 29, 2025: Updated next.config.js with additional allowed dev origins for proper iframe display
 - November 2025: Initial website creation with all sections

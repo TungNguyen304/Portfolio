@@ -56,14 +56,6 @@ export default function Navbar() {
               </motion.a>
             ))}
             <motion.a
-              href="/admin"
-              className="px-4 py-2 bg-slate-700 text-white rounded-lg text-sm font-medium hover:bg-slate-600 transition-all duration-300"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              Admin
-            </motion.a>
-            <motion.a
               href="/Nguyen-Van-Tung-CV.pdf"
               download
               className="px-4 py-2 bg-gradient-to-r from-primary-500 to-accent-purple text-white rounded-lg text-sm font-medium hover:shadow-lg hover:shadow-primary-500/25 transition-all duration-300"
@@ -102,13 +94,6 @@ export default function Navbar() {
                   {item.name}
                 </a>
               ))}
-              <a
-                href="/admin"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="block px-4 py-2 bg-slate-700 text-white rounded-lg text-sm font-medium text-center hover:bg-slate-600"
-              >
-                Admin
-              </a>
               <a
                 href="/Nguyen-Van-Tung-CV.pdf"
                 download

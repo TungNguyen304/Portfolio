@@ -103,20 +103,30 @@ const projects = [
     period: "SEP 2022 - JAN 2023",
     description: "System for managing tourist destinations that meet safety and environmentally friendly standards.",
     technologies: ["React", "Java Spring", "Lowcode"],
+    teamSize: 8,
+  },
+  {
+    name: "Marketing Platform",
+    role: "Frontend Developer (React.js)",
+    period: "JAN 2022 - AUG 2022",
+    description: "Platform for managing marketing campaigns and analyzing performance metrics.",
+    technologies: ["React", "Node.js", "PostgreSQL"],
     teamSize: 6,
   },
 ];
 
+const featuredProjects = projects.filter((p) => p.featured);
+
 export default function Projects() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const [showAll, setShowAll] = useState(false);
-
-  const displayedProjects = showAll ? projects : projects.slice(0, 6);
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(0);
 
   return (
     <section id="projects" className="py-20 relative" ref={ref}>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-accent-purple/5 to-transparent" />
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
@@ -128,115 +138,97 @@ export default function Projects() {
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-primary-500 to-accent-purple mx-auto rounded-full" />
           <p className="text-dark-400 mt-4 max-w-2xl mx-auto text-sm sm:text-base">
-            A showcase of my professional work across various industries and technologies
+            A selection of my recent and notable projects, showcasing my expertise in full-stack development
           </p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {displayedProjects.map((project, index) => (
+        <div className="space-y-4">
+          {featuredProjects.map((project, index) => (
             <motion.div
               key={project.name}
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-              transition={{ duration: 0.4, delay: index * 0.08 }}
-              className="group"
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
             >
-              <motion.div
-                className={`glass-card p-5 h-full flex flex-col relative overflow-hidden ${
-                  project.featured ? "border-primary-500/30" : ""
-                }`}
-                whileHover={{ y: -4 }}
-                transition={{ duration: 0.2 }}
+              <motion.button
+                onClick={() => setExpandedIndex(expandedIndex === index ? null : index)}
+                className="w-full glass-card p-6 rounded-xl text-left group hover:border-primary-500/50 transition-all duration-300"
+                whileHover={{ scale: 1.01 }}
               >
-                {project.featured && (
-                  <div className="absolute top-0 right-0 px-2 py-1 bg-gradient-to-r from-primary-500 to-accent-purple text-xs font-medium rounded-bl-lg">
-                    Featured
-                  </div>
-                )}
-
-                <div className="absolute inset-0 bg-gradient-to-br from-primary-500/5 to-accent-purple/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-                <div className="relative z-10 flex-1 flex flex-col">
-                  <div className="flex items-start justify-between mb-2 gap-2">
-                    <h3 className="text-lg font-bold text-dark-100 group-hover:text-primary-400 transition-colors duration-300">
-                      {project.name}
-                    </h3>
-                    {project.link && (
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-dark-500 hover:text-primary-400 transition-colors flex-shrink-0 mt-1"
-                      >
-                        <FaExternalLinkAlt size={12} />
-                      </a>
-                    )}
-                  </div>
-
-                  <p className="text-primary-400 text-xs font-medium mb-1">{project.role}</p>
-                  <p className="text-dark-500 text-xs mb-3">{project.period}</p>
-
-                  <p className="text-dark-400 text-sm leading-relaxed mb-3 flex-1 line-clamp-3">
-                    {project.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5 mb-3">
-                    {project.technologies.slice(0, 3).map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-0.5 bg-dark-800/50 text-dark-300 text-xs rounded border border-dark-700/50"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                    {project.technologies.length > 3 && (
-                      <span className="px-2 py-0.5 bg-dark-800/50 text-dark-500 text-xs rounded border border-dark-700/50">
-                        +{project.technologies.length - 3}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="flex items-center gap-4 text-dark-500 text-xs pt-3 border-t border-dark-700/50">
-                    <div className="flex items-center gap-1.5">
-                      <FaUsers size={10} />
-                      <span>{project.teamSize}</span>
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-3 flex-wrap mb-2">
+                      <h3 className="text-lg sm:text-xl font-bold text-dark-100 group-hover:text-primary-400 transition-colors">
+                        {project.name}
+                      </h3>
+                      {project.featured && (
+                        <span className="px-3 py-1 bg-primary-500/20 text-primary-400 text-xs font-medium rounded-full">
+                          Featured
+                        </span>
+                      )}
                     </div>
-                    <div className="flex items-center gap-1.5">
-                      <FaCode size={10} />
-                      <span>{project.technologies.length} techs</span>
-                    </div>
+                    <p className="text-dark-500 text-xs sm:text-sm mb-3">{project.period}</p>
+                    <p className="text-dark-300 text-sm line-clamp-2">{project.description}</p>
+                  </div>
+                  <div className="text-primary-400 flex-shrink-0">
+                    {expandedIndex === index ? <HiChevronUp size={24} /> : <HiChevronDown size={24} />}
                   </div>
                 </div>
-              </motion.div>
+              </motion.button>
+
+              {expandedIndex === index && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  className="glass-card p-6 rounded-b-xl border-t-0 space-y-4"
+                >
+                  <div>
+                    <h4 className="text-sm font-semibold text-dark-200 mb-2">Role & Responsibility</h4>
+                    <p className="text-sm text-dark-400">{project.role}</p>
+                  </div>
+
+                  <div>
+                    <h4 className="text-sm font-semibold text-dark-200 mb-2">Technologies</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {project.technologies.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-3 py-1 bg-dark-800/50 text-dark-300 text-xs rounded-full border border-dark-700/50"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-4 text-sm text-dark-400">
+                    <div className="flex items-center gap-1">
+                      <FaUsers size={14} />
+                      <span>{project.teamSize} members</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <FaCode size={14} />
+                      <span>{project.technologies.length} technologies</span>
+                    </div>
+                  </div>
+
+                  {project.link && (
+                    <motion.a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-primary-400 hover:text-primary-300 transition-colors text-sm font-medium"
+                      whileHover={{ x: 3 }}
+                    >
+                      View Live <FaExternalLinkAlt size={12} />
+                    </motion.a>
+                  )}
+                </motion.div>
+              )}
             </motion.div>
           ))}
         </div>
-
-        {projects.length > 6 && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-            transition={{ delay: 0.6 }}
-            className="text-center mt-10"
-          >
-            <motion.button
-              onClick={() => setShowAll(!showAll)}
-              className="px-6 py-3 glass-card text-dark-200 rounded-xl font-medium hover:bg-dark-700/50 transition-all duration-300 inline-flex items-center gap-2"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-            >
-              {showAll ? (
-                <>
-                  Show Less <HiChevronUp size={18} />
-                </>
-              ) : (
-                <>
-                  View All ({projects.length}) <HiChevronDown size={18} />
-                </>
-              )}
-            </motion.button>
-          </motion.div>
-        )}
       </div>
     </section>
   );

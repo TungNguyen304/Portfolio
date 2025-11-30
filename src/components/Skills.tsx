@@ -83,14 +83,9 @@ const skillCategories = [
       { name: "JIRA", icon: SiJira, level: 85 },
       { name: "WordPress", icon: FaWordpress, level: 82 },
       { name: "Stripe", icon: FaStripe, level: 80 },
-      { name: "OpenAI", icon: SiOpenai, level: 78 },
+      { name: "OpenAI", icon: SiOpenai, level: 75 },
     ],
   },
-];
-
-const additionalSkills = [
-  "JavaScript", "HTML5", "CSS3", "REST APIs", "Scrum/Agile", "Microservices",
-  "CI/CD", "Unit Testing", "Problem Solving", "Team Leadership"
 ];
 
 export default function Skills() {
@@ -109,70 +104,57 @@ export default function Skills() {
           className="text-center mb-12"
         >
           <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-            Technical <span className="text-gradient">Skills</span>
+            Skills & <span className="text-gradient">Technologies</span>
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-primary-500 to-accent-purple mx-auto rounded-full" />
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="space-y-12">
           {skillCategories.map((category, categoryIndex) => (
             <motion.div
               key={category.title}
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-              transition={{ duration: 0.4, delay: categoryIndex * 0.1 }}
-              className="glass-card p-5"
+              transition={{ duration: 0.5, delay: categoryIndex * 0.1 }}
             >
-              <h3 className={`text-lg font-bold mb-4 bg-gradient-to-r ${category.color} bg-clip-text text-transparent`}>
+              <h3 className={`text-2xl font-bold bg-gradient-to-r ${category.color} bg-clip-text text-transparent mb-6`}>
                 {category.title}
               </h3>
-
-              <div className="space-y-3">
-                {category.skills.map((skill, skillIndex) => (
-                  <div key={skill.name}>
-                    <div className="flex items-center justify-between mb-1.5">
-                      <div className="flex items-center gap-2">
-                        <skill.icon className="text-dark-400 text-sm" />
-                        <span className="text-dark-200 text-sm">{skill.name}</span>
-                      </div>
-                      <span className="text-dark-500 text-xs">{skill.level}%</span>
-                    </div>
-                    <div className="h-1.5 bg-dark-800 rounded-full overflow-hidden">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                {category.skills.map((skill, skillIndex) => {
+                  const Icon = skill.icon;
+                  return (
+                    <motion.div
+                      key={skill.name}
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
+                      transition={{ delay: categoryIndex * 0.1 + skillIndex * 0.05 }}
+                    >
                       <motion.div
-                        className={`h-full bg-gradient-to-r ${category.color} rounded-full`}
-                        initial={{ width: 0 }}
-                        animate={isInView ? { width: `${skill.level}%` } : { width: 0 }}
-                        transition={{ duration: 0.8, delay: categoryIndex * 0.1 + skillIndex * 0.05 + 0.3 }}
-                      />
-                    </div>
-                  </div>
-                ))}
+                        className="glass-card p-4 rounded-xl text-center group hover:border-primary-500/50 transition-all duration-300"
+                        whileHover={{ y: -5, scale: 1.05 }}
+                      >
+                        <div className="flex justify-center mb-3">
+                          <Icon className="text-2xl text-primary-400 group-hover:text-primary-300 transition-colors" />
+                        </div>
+                        <h4 className="text-sm font-semibold text-dark-100 mb-2">{skill.name}</h4>
+                        <div className="w-full h-1.5 bg-dark-700 rounded-full overflow-hidden">
+                          <motion.div
+                            className="h-full bg-gradient-to-r from-primary-500 to-accent-purple"
+                            initial={{ width: 0 }}
+                            animate={isInView ? { width: `${skill.level}%` } : { width: 0 }}
+                            transition={{ duration: 0.8, delay: categoryIndex * 0.1 + skillIndex * 0.05 }}
+                          />
+                        </div>
+                        <p className="text-xs text-dark-400 mt-2">{skill.level}%</p>
+                      </motion.div>
+                    </motion.div>
+                  );
+                })}
               </div>
             </motion.div>
           ))}
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.5, delay: 0.6 }}
-          className="mt-10 glass-card p-6"
-        >
-          <h3 className="text-lg font-bold mb-4 text-center">Additional Skills</h3>
-          <div className="flex flex-wrap justify-center gap-2">
-            {additionalSkills.map((skill, index) => (
-              <motion.span
-                key={skill}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
-                transition={{ delay: 0.7 + index * 0.03 }}
-                className="px-3 py-1.5 glass text-dark-300 text-sm rounded-full hover:text-primary-400 hover:border-primary-500/50 transition-all duration-300"
-              >
-                {skill}
-              </motion.span>
-            ))}
-          </div>
-        </motion.div>
       </div>
     </section>
   );

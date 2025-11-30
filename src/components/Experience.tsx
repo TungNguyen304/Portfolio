@@ -36,7 +36,7 @@ export default function Experience() {
   return (
     <section id="experience" className="py-20 relative" ref={ref}>
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary-900/5 to-transparent" />
-      
+
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -65,7 +65,7 @@ export default function Experience() {
               >
                 <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-primary-500 via-accent-purple to-accent-pink" />
                 <div className="absolute inset-0 bg-gradient-to-br from-primary-500/5 to-accent-purple/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                
+
                 <div className="relative z-10 pl-4">
                   <div className="flex flex-wrap items-center gap-3 mb-3">
                     {exp.current && (
@@ -78,19 +78,15 @@ export default function Experience() {
                       <span>{exp.period}</span>
                     </div>
                   </div>
-                  
+
                   <h3 className="text-xl sm:text-2xl font-bold text-dark-100 mb-2 group-hover:text-primary-400 transition-colors duration-300">
                     {exp.position}
                   </h3>
-                  
-                  <div className="flex items-center gap-2 mb-4 text-primary-400">
+                  <div className="flex items-center gap-2 text-primary-400 mb-4">
                     <FaBriefcase size={14} />
-                    <span className="font-medium">{exp.company}</span>
+                    <span className="font-semibold">{exp.company}</span>
                   </div>
-                  
-                  <p className="text-dark-400 leading-relaxed">
-                    {exp.description}
-                  </p>
+                  <p className="text-dark-300 leading-relaxed">{exp.description}</p>
                 </div>
               </motion.div>
             </motion.div>
