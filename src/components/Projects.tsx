@@ -134,7 +134,7 @@ export default function Projects() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.3 }}
+          transition={{ duration: 0.15 }}
           className="text-center mb-12"
         >
           <h2 className="text-3xl sm:text-4xl font-bold mb-4">
@@ -152,7 +152,7 @@ export default function Projects() {
               key={project.name}
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{ duration: 0.5, delay: index * 0.08 }}
+              transition={{ duration: 0.2, delay: index * 0.03 }}
               className="h-full"
             >
               <motion.div

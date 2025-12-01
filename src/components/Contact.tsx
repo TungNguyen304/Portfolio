@@ -48,7 +48,7 @@ export default function Contact() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.3 }}
+          transition={{ duration: 0.15 }}
           className="text-center mb-12"
         >
           <h2 className="text-3xl sm:text-4xl font-bold mb-4">
@@ -64,7 +64,7 @@ export default function Contact() {
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+            transition={{ duration: 0.2, delay: 0.05 }}
           >
             <h3 className="text-lg font-semibold mb-5 text-dark-100">Contact Information</h3>
 
@@ -77,7 +77,7 @@ export default function Contact() {
                   rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
                   initial={{ opacity: 0, x: -15 }}
                   animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -15 }}
-                  transition={{ delay: 0.3 + index * 0.1 }}
+                  transition={{ delay: 0.12 + index * 0.03 }}
                   className="flex items-center gap-3 glass-card p-3 group hover:border-primary-500/50 transition-all duration-300"
                   whileHover={{ x: 5 }}
                 >
@@ -97,7 +97,7 @@ export default function Contact() {
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
-              transition={{ delay: 0.6 }}
+              transition={{ delay: 0.2 }}
               className="mt-6"
             >
               <a
@@ -113,7 +113,7 @@ export default function Contact() {
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
+            transition={{ duration: 0.2, delay: 0.15 }}
             className="glass-card p-8 rounded-2xl"
           >
             <h3 className="text-lg font-semibold mb-6 text-dark-100">Send me a Message</h3>

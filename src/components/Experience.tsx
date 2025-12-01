@@ -41,7 +41,7 @@ export default function Experience() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.3 }}
+          transition={{ duration: 0.15 }}
           className="text-center mb-12"
         >
           <h2 className="text-3xl sm:text-4xl font-bold mb-4">
@@ -56,7 +56,7 @@ export default function Experience() {
               key={exp.company + exp.position}
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-              transition={{ duration: 0.5, delay: index * 0.15 }}
+              transition={{ duration: 0.2, delay: index * 0.05 }}
             >
               <motion.div
                 className="glass-card p-6 sm:p-8 relative overflow-hidden group"

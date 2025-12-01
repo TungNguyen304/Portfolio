@@ -22,7 +22,7 @@ export default function About() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.3 }}
+          transition={{ duration: 0.15 }}
           className="text-center mb-12"
         >
           <h2 className="text-3xl sm:text-4xl font-bold mb-4">
@@ -35,7 +35,7 @@ export default function About() {
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
-            transition={{ duration: 0.3, delay: 0.1 }}
+            transition={{ duration: 0.2, delay: 0.05 }}
           >
             <h3 className="text-xl font-semibold mb-4 text-dark-100">Who I Am</h3>
             <p className="text-dark-400 leading-relaxed mb-4 text-sm sm:text-base">
@@ -71,7 +71,7 @@ export default function About() {
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
-            transition={{ duration: 0.3, delay: 0.08 }}
+            transition={{ duration: 0.2, delay: 0.04 }}
             className="space-y-5"
           >
             <div className="grid grid-cols-2 gap-3">
@@ -80,7 +80,7 @@ export default function About() {
                   key={stat.label}
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
-                  transition={{ delay: 0.4 + index * 0.1 }}
+                  transition={{ delay: 0.15 + index * 0.03 }}
                   className="glass-card p-4 text-center"
                 >
                   <h4 className="text-2xl sm:text-3xl font-bold text-gradient mb-1">{stat.value}</h4>
@@ -92,7 +92,7 @@ export default function About() {
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
-              transition={{ delay: 0.6 }}
+              transition={{ delay: 0.25 }}
               className="glass-card p-5"
             >
               <h4 className="text-base font-semibold mb-3 flex items-center gap-2">
@@ -114,7 +114,7 @@ export default function About() {
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
-              transition={{ delay: 0.7 }}
+              transition={{ delay: 0.3 }}
               className="glass-card p-5"
             >
               <h4 className="text-base font-semibold mb-3 flex items-center gap-2">
